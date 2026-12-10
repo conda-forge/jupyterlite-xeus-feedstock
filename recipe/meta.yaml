@@ -1,5 +1,5 @@
 {% set name = "jupyterlite-xeus" %}
-{% set version = "7.1.1" %}
+{% set version = "7.1.2" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/jupyterlite_xeus-{{ version }}.tar.gz
-  sha256: fc7594f6ea286fa48ee2793787990e1b904e9c21ebf1db6c7af904beb99afa88
+  sha256: f16c10172e4f8c03de2d2ef9f6fd92ca95b7b14a8746c2774508612d50e39ebd
 
 build:
   noarch: python
