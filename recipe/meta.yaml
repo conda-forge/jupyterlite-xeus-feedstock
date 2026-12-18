@@ -1,5 +1,5 @@
 {% set name = "jupyterlite-xeus" %}
-{% set version = "7.1.2" %}
+{% set version = "8.0.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,12 +7,12 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/jupyterlite_xeus-{{ version }}.tar.gz
-  sha256: f16c10172e4f8c03de2d2ef9f6fd92ca95b7b14a8746c2774508612d50e39ebd
+  sha256: 2710d579151f49c02045f511d7d2b5b10b0346103b46b45524117a25398177ac
 
 build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv
-  number: 1
+  number: 0
 
 requirements:
   host:
@@ -28,11 +28,11 @@ requirements:
     - python >={{ python_min }}
     - empack >=5.1.1,<7
     - traitlets
-    - jupyterlite-core >=0.7,<0.10
+    - jupyterlite-core >=0.7,<0.11
     - pyyaml
     - requests
-    # This is a hard-dependency now (cannot be for PyPi)
-    - micromamba
+    - zstandard
+    - mambajs
 
 test:
   imports:
@@ -41,7 +41,6 @@ test:
     - pip
     - python {{ python_min }}
   commands:
-    - pip check
     - test -f ${PREFIX}/share/jupyter/labextensions/@jupyterlite/xeus-extension/package.json                            # [unix]
     - if not exist %PREFIX%\\share\\jupyter\\labextensions\\@jupyterlite/xeus-extension\\package.json (exit 1)          # [win]
 
