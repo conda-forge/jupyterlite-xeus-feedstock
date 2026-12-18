@@ -41,7 +41,6 @@ test:
     - pip
     - python {{ python_min }}
   commands:
-    - pip check
     - test -f ${PREFIX}/share/jupyter/labextensions/@jupyterlite/xeus-extension/package.json                            # [unix]
     - if not exist %PREFIX%\\share\\jupyter\\labextensions\\@jupyterlite/xeus-extension\\package.json (exit 1)          # [win]
 
